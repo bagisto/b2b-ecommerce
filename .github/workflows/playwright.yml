@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       bagisto_version:
-        description: 'Bagisto image version to test against (e.g. 2.5.1 or latest). Defaults to every supported release, 2.5.0 and 2.5.1.'
+        description: 'Bagisto image version to test against (e.g. 2.5.2 or latest). Defaults to every supported release, 2.5.0, 2.5.1 and 2.5.2.'
         required: false
         type: string
   schedule:
@@ -33,7 +33,7 @@ jobs:
       matrix:
         operating-systems: [ubuntu-24.04]
         node-version: ["22.13.1"]
-        bagisto: ${{ fromJSON(github.event_name == 'schedule' && '["latest"]' || inputs.bagisto_version && format('["{0}"]', inputs.bagisto_version) || '["2.5.0", "2.5.1"]') }}
+        bagisto: ${{ fromJSON(github.event_name == 'schedule' && '["latest"]' || inputs.bagisto_version && format('["{0}"]', inputs.bagisto_version) || '["2.5.0", "2.5.1", "2.5.2"]') }}
         db: [mysql, mariadb, postgres]
         include:
           - db: mysql
